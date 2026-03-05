@@ -1,0 +1,92 @@
+{
+  "recipes": [
+    {
+      "id": "tomato_sauce",
+      "name": "Tomato Sauce",
+      "stationId": "stove",
+      "craftTimeSeconds": 30,
+      "ingredients": [{ "itemId": "tomato", "amount": 3 }],
+      "outputs": [{ "itemId": "tomato_sauce", "amount": 1 }],
+      "xpReward": 12,
+      "unlockLevel": 1,
+      "description": "A rich sauce made from fresh tomatoes."
+    },
+    {
+      "id": "mashed_potato",
+      "name": "Mashed Potato",
+      "stationId": "stove",
+      "craftTimeSeconds": 25,
+      "ingredients": [{ "itemId": "potato", "amount": 2 }],
+      "outputs": [{ "itemId": "mashed_potato", "amount": 1 }],
+      "xpReward": 10,
+      "unlockLevel": 1,
+      "description": "Creamy comfort food."
+    },
+    {
+      "id": "potato_chips",
+      "name": "Potato Chips",
+      "stationId": "stove",
+      "craftTimeSeconds": 35,
+      "ingredients": [{ "itemId": "potato", "amount": 3 }],
+      "outputs": [{ "itemId": "potato_chips", "amount": 2 }],
+      "xpReward": 8,
+      "unlockLevel": 1,
+      "description": "Crispy snack food. Makes 2 bags."
+    },
+    {
+      "id": "corn_soup",
+      "name": "Corn Soup",
+      "stationId": "stove",
+      "craftTimeSeconds": 40,
+      "ingredients": [{ "itemId": "corn", "amount": 2 }, { "itemId": "potato", "amount": 1 }],
+      "outputs": [{ "itemId": "corn_soup", "amount": 1 }],
+      "xpReward": 18,
+      "unlockLevel": 3,
+      "description": "Warm hearty soup."
+    },
+    {
+      "id": "jam",
+      "name": "Strawberry Jam",
+      "stationId": "stove",
+      "craftTimeSeconds": 50,
+      "ingredients": [{ "itemId": "strawberry", "amount": 4 }],
+      "outputs": [{ "itemId": "jam", "amount": 1 }],
+      "xpReward": 22,
+      "unlockLevel": 5,
+      "description": "Premium jam. High value item."
+    },
+    {
+      "id": "wooden_plank",
+      "name": "Wooden Plank",
+      "stationId": "workbench",
+      "craftTimeSeconds": 20,
+      "ingredients": [{ "itemId": "log", "amount": 2 }],
+      "outputs": [{ "itemId": "wooden_plank", "amount": 3 }],
+      "xpReward": 6,
+      "unlockLevel": 1,
+      "description": "Processed lumber. Used for building."
+    },
+    {
+      "id": "wooden_box",
+      "name": "Wooden Box",
+      "stationId": "workbench",
+      "craftTimeSeconds": 30,
+      "ingredients": [{ "itemId": "wooden_plank", "amount": 4 }],
+      "outputs": [{ "itemId": "wooden_box", "amount": 1 }],
+      "xpReward": 15,
+      "unlockLevel": 2,
+      "description": "Crafted storage box."
+    },
+    {
+      "id": "sign_board",
+      "name": "Sign Board",
+      "stationId": "workbench",
+      "craftTimeSeconds": 45,
+      "ingredients": [{ "itemId": "wooden_plank", "amount": 6 }],
+      "outputs": [{ "itemId": "sign_board", "amount": 1 }],
+      "xpReward": 20,
+      "unlockLevel": 3,
+      "description": "Attracts customers when placed outside."
+    }
+  ]
+}

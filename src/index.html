@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;" />
+  <title>The Shack</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d0d1a; overflow: hidden; user-select: none; font-family: 'Segoe UI', sans-serif; }
+    #game-container { position: relative; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    canvas { display: block; }
+
+    /* Custom title bar */
+    #titlebar {
+      position: fixed; top: 0; left: 0; right: 0; height: 30px;
+      background: #0d0d1a; display: flex; align-items: center;
+      justify-content: flex-end; z-index: 9999; -webkit-app-region: drag;
+    }
+    #titlebar-title {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      color: #4a4a6a; font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    }
+    #titlebar-controls { display: flex; -webkit-app-region: no-drag; }
+    .titlebar-btn {
+      width: 46px; height: 30px; border: none; background: transparent;
+      color: #4a4a6a; font-size: 14px; cursor: pointer; transition: all 0.15s;
+    }
+    .titlebar-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    #btn-close:hover { background: #e81123; color: #fff; }
+
+    /* Computer OS overlay */
+    #computer-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      display: none; flex-direction: column;
+      background: #0f0f1a;
+      animation: bootIn 0.3s ease;
+    }
+    #computer-overlay.visible { display: flex; }
+    @keyframes bootIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Desktop background */
+    #desktop {
+      flex: 1; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0d1b2a 0%, #1a1a3e 50%, #0d2a1b 100%);
+    }
+    #desktop-wallpaper {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(0,180,100,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(80,60,200,0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(0,100,200,0.05) 0%, transparent 70%);
+    }
+
+    /* Desktop icons */
+    .desktop-icon {
+      position: absolute; width: 80px; text-align: center;
+      cursor: pointer; padding: 8px; border-radius: 8px;
+      transition: background 0.1s;
+    }
+    .desktop-icon:hover { background: rgba(255,255,255,0.08); }
+    .desktop-icon:active { background: rgba(255,255,255,0.15); }
+    .desktop-icon .icon-img {
+      width: 48px; height: 48px; margin: 0 auto 4px;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .desktop-icon .icon-label {
+      color: #fff; font-size: 11px; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      word-break: break-word; line-height: 1.3;
+    }
+
+    /* Windows */
+    .os-window {
+      position: absolute; background: #1c1c2e; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      min-width: 300px; min-height: 200px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .os-window.minimized { display: none; }
+    .window-titlebar {
+      height: 36px; background: #252538; display: flex; align-items: center;
+      padding: 0 12px; gap: 8px; cursor: move; flex-shrink: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .window-titlebar .win-icon { font-size: 16px; }
+    .window-titlebar .win-title { flex: 1; color: #c5c5e0; font-size: 13px; font-weight: 500; }
+    .window-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: none;
+      cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; color: rgba(255,255,255,0.7);
+    }
+    .window-btn.minimize { background: rgba(255,200,0,0.2); }
+    .window-btn.minimize:hover { background: #ffc800; color: #000; }
+    .window-btn.close { background: rgba(255,60,60,0.2); }
+    .window-btn.close:hover { background: #ff3c3c; color: #fff; }
+    .window-content { flex: 1; overflow: auto; padding: 16px; color: #c5c5e0; }
+
+    /* Scrollbar styling */
+    .window-content::-webkit-scrollbar { width: 6px; }
+    .window-content::-webkit-scrollbar-track { background: transparent; }
+    .window-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+    .window-content::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+    /* Taskbar */
+    #taskbar {
+      height: 48px; background: rgba(10,10,24,0.95);
+      backdrop-filter: blur(20px); border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; padding: 0 12px; gap: 4px;
+      flex-shrink: 0; position: relative;
+    }
+    #taskbar-start {
+      width: 40px; height: 36px; border: none; background: rgba(80,80,200,0.3);
+      border-radius: 8px; cursor: pointer; font-size: 18px; color: #fff;
+      transition: all 0.15s; display: flex; align-items: center; justify-content: center;
+    }
+    #taskbar-start:hover { background: rgba(80,80,200,0.5); }
+    .taskbar-app {
+      height: 36px; padding: 0 12px; border: none; background: rgba(255,255,255,0.06);
+      border-radius: 6px; cursor: pointer; color: #c5c5e0; font-size: 12px;
+      display: flex; align-items: center; gap: 6px; transition: all 0.15s;
+      border-bottom: 2px solid transparent;
+    }
+    .taskbar-app:hover { background: rgba(255,255,255,0.1); }
+    .taskbar-app.active { background: rgba(255,255,255,0.12); border-bottom-color: #7c6aff; }
+    #taskbar-clock {
+      margin-left: auto; color: #c5c5e0; font-size: 12px; text-align: right;
+      padding: 4px 8px;
+    }
+    #taskbar-back-btn {
+      margin-left: 8px; height: 36px; padding: 0 16px; border: none;
+      background: rgba(0,180,100,0.2); border-radius: 6px; cursor: pointer;
+      color: #00c870; font-size: 12px; font-weight: 600; transition: all 0.15s;
+    }
+    #taskbar-back-btn:hover { background: rgba(0,180,100,0.35); }
+
+    /* Start menu */
+    #start-menu {
+      position: absolute; bottom: 52px; left: 8px;
+      width: 280px; background: rgba(18,18,36,0.97);
+      backdrop-filter: blur(20px); border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1); padding: 12px;
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+      display: none; flex-direction: column; gap: 4px;
+    }
+    #start-menu.visible { display: flex; }
+    .start-item {
+      padding: 10px 14px; border-radius: 8px; cursor: pointer;
+      color: #c5c5e0; font-size: 13px; display: flex; align-items: center; gap: 12px;
+      transition: background 0.1s;
+    }
+    .start-item:hover { background: rgba(255,255,255,0.08); }
+    .start-item .si-icon { font-size: 20px; width: 28px; text-align: center; }
+
+    /* App-specific styles */
+    .app-header {
+      font-size: 18px; font-weight: 600; color: #e0e0ff; margin-bottom: 16px;
+      padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.05); border-radius: 10px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    .stat-label { color: #8888aa; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+    .stat-value { color: #e0e0ff; font-size: 22px; font-weight: 700; }
+    .stat-change { font-size: 12px; margin-top: 2px; }
+    .stat-change.up { color: #00c870; }
+    .stat-change.down { color: #ff5555; }
+
+    .chart-bar-container { display: flex; gap: 4px; align-items: flex-end; height: 80px; margin-top: 8px; }
+    .chart-bar {
+      flex: 1; border-radius: 4px 4px 0 0; min-width: 20px;
+      background: linear-gradient(to top, #7c6aff, #b06aff);
+      transition: height 0.5s ease; position: relative; cursor: pointer;
+    }
+    .chart-bar:hover::after {
+      content: attr(data-value); position: absolute; top: -24px; left: 50%;
+      transform: translateX(-50%); background: rgba(0,0,0,0.8);
+      color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .chart-label { color: #666; font-size: 10px; text-align: center; margin-top: 4px; }
+
+    /* HR App */
+    .staff-card {
+      background: rgba(255,255,255,0.05); border-radius: 10px;
+      padding: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
+    }
+    .staff-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      flex-shrink: 0;
+    }
+    .staff-info { flex: 1; }
+    .staff-name { color: #e0e0ff; font-weight: 600; font-size: 14px; }
+    .staff-role { color: #8888aa; font-size: 12px; margin-top: 2px; }
+    .staff-wage { color: #ffd700; font-size: 13px; font-weight: 600; }
+    .btn-hire {
+      padding: 6px 16px; border: none; border-radius: 6px;
+      background: rgba(0,180,100,0.25); color: #00c870; font-size: 12px;
+      cursor: pointer; transition: all 0.15s; font-weight: 600;
+    }
+    .btn-hire:hover { background: rgba(0,180,100,0.4); }
+    .btn-hire:disabled { background: rgba(255,255,255,0.06); color: #555; cursor: default; }
+    .btn-fire {
+      padding: 6px 16px; border: none; border-radius: 6px;
+      background: rgba(255,60,60,0.15); color: #ff6666; font-size: 12px;
+      cursor: pointer; transition: all 0.15s; font-weight: 600;
+    }
+    .btn-fire:hover { background: rgba(255,60,60,0.3); }
+
+    /* Inventory App */
+    .inv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+    .inv-cell {
+      background: rgba(255,255,255,0.05); border-radius: 8px; padding: 10px;
+      text-align: center; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .inv-cell .inv-icon { font-size: 24px; margin-bottom: 4px; }
+    .inv-cell .inv-name { color: #c5c5e0; font-size: 11px; }
+    .inv-cell .inv-qty { color: #ffd700; font-size: 13px; font-weight: 700; }
+    .inv-cell .inv-quality { font-size: 10px; margin-top: 2px; }
+    .q-normal { color: #888; }
+    .q-good { color: #4fc; }
+    .q-great { color: #7af; }
+    .q-premium { color: #fa0; }
+
+    /* Browser App */
+    #browser-bar {
+      display: flex; gap: 8px; margin-bottom: 16px; align-items: center;
+    }
+    #browser-url {
+      flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px; padding: 6px 14px; color: #e0e0ff; font-size: 13px;
+      outline: none;
+    }
+    #browser-url:focus { border-color: rgba(124,106,255,0.6); background: rgba(255,255,255,0.1); }
+    .browser-nav-btn {
+      width: 30px; height: 30px; border: none; background: rgba(255,255,255,0.06);
+      border-radius: 6px; color: #888; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .browser-nav-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    #browser-content { background: rgba(255,255,255,0.03); border-radius: 8px; min-height: 300px; padding: 16px; }
+
+    /* Store website styles */
+    .web-header { background: rgba(80,60,200,0.3); padding: 16px; border-radius: 8px 8px 0 0; margin: -16px -16px 16px; }
+    .web-logo { font-size: 22px; font-weight: 800; color: #b06aff; }
+    .web-tagline { color: #888; font-size: 12px; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .product-card {
+      background: rgba(255,255,255,0.06); border-radius: 8px; padding: 12px;
+      text-align: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.15s;
+    }
+    .product-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(124,106,255,0.4); }
+    .product-card .p-icon { font-size: 28px; margin-bottom: 6px; }
+    .product-card .p-name { color: #e0e0ff; font-size: 12px; font-weight: 600; }
+    .product-card .p-price { color: #ffd700; font-size: 13px; font-weight: 700; margin-top: 4px; }
+    .btn-buy {
+      width: 100%; padding: 6px; border: none; border-radius: 6px; margin-top: 8px;
+      background: rgba(0,180,100,0.25); color: #00c870; font-size: 11px;
+      cursor: pointer; font-weight: 600; transition: all 0.15s;
+    }
+    .btn-buy:hover { background: rgba(0,180,100,0.4); }
+
+    /* Notifications */
+    #os-notifications {
+      position: absolute; top: 16px; right: 16px;
+      display: flex; flex-direction: column; gap: 8px; z-index: 100;
+    }
+    .os-notif {
+      background: rgba(28,28,46,0.95); backdrop-filter: blur(10px);
+      border-radius: 10px; padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      max-width: 280px; animation: notifIn 0.3s ease;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    @keyframes notifIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .notif-icon { font-size: 20px; }
+    .notif-title { color: #e0e0ff; font-size: 13px; font-weight: 600; }
+    .notif-msg { color: #8888aa; font-size: 12px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div id="titlebar">
+    <span id="titlebar-title">THE SHACK</span>
+    <div id="titlebar-controls">
+      <button class="titlebar-btn" id="btn-min" onclick="window.electronAPI?.windowMinimize()">&#8722;</button>
+      <button class="titlebar-btn" id="btn-max" onclick="window.electronAPI?.windowMaximize()">&#9633;</button>
+      <button class="titlebar-btn" id="btn-close" onclick="window.electronAPI?.windowClose()">&#10005;</button>
+    </div>
+  </div>
+
+  <div id="game-container">
+    <!-- Phaser canvas renders here -->
+  </div>
+
+  <!-- Computer OS Overlay -->
+  <div id="computer-overlay">
+    <div id="desktop">
+      <div id="desktop-wallpaper"></div>
+      <div id="os-notifications"></div>
+
+      <!-- Desktop Icons -->
+      <div class="desktop-icon" style="left:20px;top:50px" ondblclick="openApp('financials')">
+        <div class="icon-img" style="background:linear-gradient(135deg,#7c6aff,#b06aff)">📊</div>
+        <div class="icon-label">ShackFinance</div>
+      </div>
+      <div class="desktop-icon" style="left:20px;top:160px" ondblclick="openApp('inventory')">
+        <div class="icon-img" style="background:linear-gradient(135deg,#00a86b,#00d68f)">📦</div>
+        <div class="icon-label">Inventory</div>
+      </div>
+      <div class="desktop-icon" style="left:20px;top:270px" ondblclick="openApp('hr')">
+        <div class="icon-img" style="background:linear-gradient(135deg,#ff6b35,#ff9a5c)">👥</div>
+        <div class="icon-label">HR Portal</div>
+      </div>
+      <div class="desktop-icon" style="left:20px;top:380px" ondblclick="openApp('browser')">
+        <div class="icon-img" style="background:linear-gradient(135deg,#0099ff,#00ccff)">🌐</div>
+        <div class="icon-label">ShackNet</div>
+      </div>
+      <div class="desktop-icon" style="left:20px;top:490px" ondblclick="openApp('settings')">
+        <div class="icon-img" style="background:linear-gradient(135deg,#666,#999)">⚙️</div>
+        <div class="icon-label">Settings</div>
+      </div>
+    </div>
+
+    <!-- Taskbar -->
+    <div id="taskbar">
+      <button id="taskbar-start" onclick="toggleStartMenu()">🏠</button>
+      <div id="taskbar-apps"></div>
+      <div id="taskbar-clock">
+        <div id="os-time">00:00</div>
+        <div id="os-date" style="font-size:10px;color:#666;">Day 1</div>
+      </div>
+      <button id="taskbar-back-btn" onclick="closeComputer()">⬅ Back to Game</button>
+    </div>
+
+    <!-- Start Menu -->
+    <div id="start-menu">
+      <div style="color:#666;font-size:11px;padding:4px 14px;text-transform:uppercase;letter-spacing:1px;">ShackOS v1.0</div>
+      <div class="start-item" onclick="openApp('financials')"><span class="si-icon">📊</span>ShackFinance</div>
+      <div class="start-item" onclick="openApp('inventory')"><span class="si-icon">📦</span>Inventory Manager</div>
+      <div class="start-item" onclick="openApp('hr')"><span class="si-icon">👥</span>HR Portal</div>
+      <div class="start-item" onclick="openApp('browser')"><span class="si-icon">🌐</span>ShackNet Browser</div>
+      <div class="start-item" onclick="openApp('settings')"><span class="si-icon">⚙️</span>Settings</div>
+      <div style="border-top:1px solid rgba(255,255,255,0.08);margin:4px 0;"></div>
+      <div class="start-item" onclick="closeComputer()"><span class="si-icon">🚪</span>Exit Computer</div>
+    </div>
+
+    <!-- Windows Container -->
+    <div id="windows-container"></div>
+  </div>
+</body>
+</html>

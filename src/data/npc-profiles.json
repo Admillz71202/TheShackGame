@@ -1,0 +1,91 @@
+{
+  "customerTypes": [
+    {
+      "id": "regular",
+      "name": "Regular",
+      "spawnWeight": 40,
+      "budgetMin": 15,
+      "budgetMax": 40,
+      "preferredCategories": ["produce", "cooked"],
+      "impulseBuyChance": 0.25,
+      "priceToleranceMultiplier": 1.0,
+      "walkSpeed": 80,
+      "browseTimeSeconds": 3,
+      "color": "#e8c170",
+      "avatarEmoji": "🧑"
+    },
+    {
+      "id": "foodie",
+      "name": "Food Lover",
+      "spawnWeight": 25,
+      "budgetMin": 30,
+      "budgetMax": 70,
+      "preferredCategories": ["cooked"],
+      "impulseBuyChance": 0.45,
+      "priceToleranceMultiplier": 1.3,
+      "walkSpeed": 70,
+      "browseTimeSeconds": 5,
+      "color": "#ff9a5c",
+      "avatarEmoji": "😋"
+    },
+    {
+      "id": "budget",
+      "name": "Budget Shopper",
+      "spawnWeight": 20,
+      "budgetMin": 8,
+      "budgetMax": 20,
+      "preferredCategories": ["produce"],
+      "impulseBuyChance": 0.1,
+      "priceToleranceMultiplier": 0.7,
+      "walkSpeed": 90,
+      "browseTimeSeconds": 2,
+      "color": "#7ab8f5",
+      "avatarEmoji": "🧓"
+    },
+    {
+      "id": "big_spender",
+      "name": "Big Spender",
+      "spawnWeight": 10,
+      "budgetMin": 60,
+      "budgetMax": 150,
+      "preferredCategories": ["cooked", "produce"],
+      "impulseBuyChance": 0.6,
+      "priceToleranceMultiplier": 1.8,
+      "walkSpeed": 60,
+      "browseTimeSeconds": 6,
+      "color": "#c8a2ff",
+      "avatarEmoji": "🤑",
+      "unlockLevel": 4
+    },
+    {
+      "id": "kid",
+      "name": "Kid",
+      "spawnWeight": 5,
+      "budgetMin": 5,
+      "budgetMax": 12,
+      "preferredCategories": ["cooked"],
+      "impulseBuyChance": 0.7,
+      "priceToleranceMultiplier": 0.9,
+      "walkSpeed": 100,
+      "browseTimeSeconds": 1.5,
+      "color": "#ffcc00",
+      "avatarEmoji": "👦"
+    }
+  ],
+  "shoppingListTemplates": [
+    { "category": "produce", "countMin": 1, "countMax": 3 },
+    { "category": "cooked", "countMin": 1, "countMax": 2 },
+    { "category": "any", "countMin": 2, "countMax": 5 }
+  ],
+  "satisfactionFactors": {
+    "itemFound": 15,
+    "itemSubstituted": 5,
+    "itemNotFound": -10,
+    "quickCheckout": 8,
+    "slowCheckout": -5,
+    "cleanStore": 10,
+    "dirtyStore": -8,
+    "goodPrice": 10,
+    "highPrice": -12
+  }
+}

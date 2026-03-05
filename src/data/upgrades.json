@@ -1,0 +1,164 @@
+{
+  "upgrades": [
+    {
+      "id": "extra_plot_1",
+      "name": "Extra Crop Plot",
+      "description": "Add 2 more crop plots to the backyard.",
+      "category": "farm",
+      "cost": 150,
+      "xpReward": 50,
+      "requires": [],
+      "unlockLevel": 2,
+      "effect": { "type": "add_plots", "amount": 2 }
+    },
+    {
+      "id": "extra_plot_2",
+      "name": "Large Garden",
+      "description": "Add 4 more crop plots. Your farm is growing!",
+      "category": "farm",
+      "cost": 400,
+      "xpReward": 100,
+      "requires": ["extra_plot_1"],
+      "unlockLevel": 4,
+      "effect": { "type": "add_plots", "amount": 4 }
+    },
+    {
+      "id": "better_stove",
+      "name": "Upgraded Stove",
+      "description": "Reduces cooking time by 30%.",
+      "category": "station",
+      "cost": 300,
+      "xpReward": 80,
+      "requires": [],
+      "unlockLevel": 3,
+      "effect": { "type": "station_speed", "stationId": "stove", "multiplier": 0.7 }
+    },
+    {
+      "id": "extra_shelf_1",
+      "name": "Second Shelf",
+      "description": "Add a second shelf unit to your store.",
+      "category": "store",
+      "cost": 200,
+      "xpReward": 60,
+      "requires": [],
+      "unlockLevel": 2,
+      "effect": { "type": "add_shelf", "shelfId": "shelf_2" }
+    },
+    {
+      "id": "extra_shelf_2",
+      "name": "Third Shelf",
+      "description": "Add a third shelf unit to your store.",
+      "category": "store",
+      "cost": 350,
+      "xpReward": 90,
+      "requires": ["extra_shelf_1"],
+      "unlockLevel": 3,
+      "effect": { "type": "add_shelf", "shelfId": "shelf_3" }
+    },
+    {
+      "id": "hire_farmer",
+      "name": "Hire Farmer",
+      "description": "A farmer who automatically plants and harvests crops.",
+      "category": "staff",
+      "cost": 500,
+      "xpReward": 120,
+      "requires": ["extra_plot_1"],
+      "unlockLevel": 5,
+      "effect": { "type": "unlock_staff_slot", "role": "farmer" }
+    },
+    {
+      "id": "hire_stocker",
+      "name": "Hire Stocker",
+      "description": "Automatically restocks shelves from storage.",
+      "category": "staff",
+      "cost": 400,
+      "xpReward": 100,
+      "requires": ["extra_shelf_1"],
+      "unlockLevel": 4,
+      "effect": { "type": "unlock_staff_slot", "role": "stocker" }
+    },
+    {
+      "id": "hire_cashier",
+      "name": "Hire Cashier",
+      "description": "Processes customer checkouts automatically.",
+      "category": "staff",
+      "cost": 450,
+      "xpReward": 110,
+      "requires": [],
+      "unlockLevel": 5,
+      "effect": { "type": "unlock_staff_slot", "role": "cashier" }
+    },
+    {
+      "id": "sign_outside",
+      "name": "Outdoor Sign",
+      "description": "A sign outside increases customer spawn rate by 20%.",
+      "category": "store",
+      "cost": 180,
+      "xpReward": 45,
+      "requires": [],
+      "unlockLevel": 2,
+      "effect": { "type": "customer_spawn_rate", "multiplier": 1.2 }
+    },
+    {
+      "id": "cooler_storage",
+      "name": "Cooler Storage",
+      "description": "Prevents perishable items from spoiling. Increases storage by 50 slots.",
+      "category": "farm",
+      "cost": 600,
+      "xpReward": 150,
+      "requires": [],
+      "unlockLevel": 4,
+      "effect": { "type": "cooler_storage", "extraSlots": 50 }
+    }
+  ],
+  "staffRoles": [
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "emoji": "👨‍🌾",
+      "description": "Plants seeds and harvests crops automatically.",
+      "dailyWage": 80,
+      "skillStats": ["planting_speed", "harvest_quality"]
+    },
+    {
+      "id": "cook",
+      "name": "Cook",
+      "emoji": "👨‍🍳",
+      "description": "Automatically processes crafting recipes.",
+      "dailyWage": 100,
+      "skillStats": ["cooking_speed", "recipe_quality"]
+    },
+    {
+      "id": "stocker",
+      "name": "Stocker",
+      "emoji": "📦",
+      "description": "Restocks shelves from storage automatically.",
+      "dailyWage": 70,
+      "skillStats": ["stock_speed", "organization"]
+    },
+    {
+      "id": "cashier",
+      "name": "Cashier",
+      "emoji": "💰",
+      "description": "Handles customer checkout.",
+      "dailyWage": 80,
+      "skillStats": ["checkout_speed", "friendliness"]
+    },
+    {
+      "id": "cleaner",
+      "name": "Cleaner",
+      "emoji": "🧹",
+      "description": "Keeps the store clean, boosting customer satisfaction.",
+      "dailyWage": 60,
+      "skillStats": ["clean_speed", "thoroughness"]
+    },
+    {
+      "id": "manager",
+      "name": "Manager",
+      "emoji": "👔",
+      "description": "Oversees all staff, improving their efficiency by 20%.",
+      "dailyWage": 200,
+      "skillStats": ["leadership", "efficiency"]
+    }
+  ]
+}

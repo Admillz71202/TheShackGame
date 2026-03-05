@@ -1,0 +1,99 @@
+{
+  "items": [
+    {
+      "id": "tomato_seed", "name": "Tomato Seed", "category": "seed",
+      "basePrice": 2, "icon": "🌱", "stackable": true, "maxStack": 99,
+      "description": "Plant in a soil plot. Grows in ~60s."
+    },
+    {
+      "id": "potato_seed", "name": "Potato Seed", "category": "seed",
+      "basePrice": 3, "icon": "🥔", "stackable": true, "maxStack": 99,
+      "description": "Plant in a soil plot. Grows in ~90s."
+    },
+    {
+      "id": "corn_seed", "name": "Corn Seed", "category": "seed",
+      "basePrice": 4, "icon": "🌽", "stackable": true, "maxStack": 99,
+      "description": "Plant in a soil plot. Grows in ~120s. Unlocked at level 3.",
+      "unlockLevel": 3
+    },
+    {
+      "id": "strawberry_seed", "name": "Strawberry Seed", "category": "seed",
+      "basePrice": 6, "icon": "🍓", "stackable": true, "maxStack": 99,
+      "description": "Plant in a soil plot. Grows in ~80s. Yields multiple harvests. Unlocked at level 5.",
+      "unlockLevel": 5
+    },
+    {
+      "id": "tomato", "name": "Tomato", "category": "produce",
+      "basePrice": 4, "icon": "🍅", "stackable": true, "maxStack": 50,
+      "description": "Fresh tomato. Sells well. Perishable."
+    },
+    {
+      "id": "potato", "name": "Potato", "category": "produce",
+      "basePrice": 3, "icon": "🥔", "stackable": true, "maxStack": 50,
+      "description": "Fresh potato. Hearty and filling."
+    },
+    {
+      "id": "corn", "name": "Corn", "category": "produce",
+      "basePrice": 5, "icon": "🌽", "stackable": true, "maxStack": 50,
+      "description": "Sweet corn. Popular with customers."
+    },
+    {
+      "id": "strawberry", "name": "Strawberry", "category": "produce",
+      "basePrice": 6, "icon": "🍓", "stackable": true, "maxStack": 40,
+      "description": "Sweet strawberry. Premium item.",
+      "unlockLevel": 5
+    },
+    {
+      "id": "tomato_sauce", "name": "Tomato Sauce", "category": "cooked",
+      "basePrice": 12, "icon": "🥫", "stackable": true, "maxStack": 30,
+      "description": "Rich tomato sauce. Great seller."
+    },
+    {
+      "id": "mashed_potato", "name": "Mashed Potato", "category": "cooked",
+      "basePrice": 10, "icon": "🥣", "stackable": true, "maxStack": 30,
+      "description": "Creamy mashed potato. Comfort food."
+    },
+    {
+      "id": "potato_chips", "name": "Potato Chips", "category": "cooked",
+      "basePrice": 8, "icon": "🍟", "stackable": true, "maxStack": 40,
+      "description": "Crispy chips. Impulse buy favorite!"
+    },
+    {
+      "id": "corn_soup", "name": "Corn Soup", "category": "cooked",
+      "basePrice": 14, "icon": "🍲", "stackable": true, "maxStack": 25,
+      "description": "Warm corn soup. Unlocked at level 3.",
+      "unlockLevel": 3
+    },
+    {
+      "id": "jam", "name": "Strawberry Jam", "category": "cooked",
+      "basePrice": 18, "icon": "🍯", "stackable": true, "maxStack": 25,
+      "description": "Sweet jam. Premium product. Unlocked at level 5.",
+      "unlockLevel": 5
+    },
+    {
+      "id": "wooden_plank", "name": "Wooden Plank", "category": "material",
+      "basePrice": 8, "icon": "🪵", "stackable": true, "maxStack": 50,
+      "description": "Crafted plank. Used for upgrades and building."
+    },
+    {
+      "id": "wooden_box", "name": "Wooden Box", "category": "material",
+      "basePrice": 15, "icon": "📦", "stackable": true, "maxStack": 20,
+      "description": "Crafted box. Required for shelf upgrades."
+    },
+    {
+      "id": "sign_board", "name": "Sign Board", "category": "material",
+      "basePrice": 25, "icon": "🪧", "stackable": true, "maxStack": 10,
+      "description": "Crafted sign. Attracts more customers when placed."
+    },
+    {
+      "id": "log", "name": "Log", "category": "material",
+      "basePrice": 5, "icon": "🪵", "stackable": true, "maxStack": 99,
+      "description": "Raw wood log. Used in woodworking."
+    },
+    {
+      "id": "coins", "name": "Coins", "category": "currency",
+      "basePrice": 1, "icon": "🪙", "stackable": true, "maxStack": 9999,
+      "description": "The currency of The Shack."
+    }
+  ]
+}

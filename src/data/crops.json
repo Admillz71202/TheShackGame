@@ -1,0 +1,64 @@
+{
+  "crops": [
+    {
+      "id": "tomato",
+      "name": "Tomato",
+      "seedItemId": "tomato_seed",
+      "harvestItemId": "tomato",
+      "harvestAmountMin": 2,
+      "harvestAmountMax": 4,
+      "growthTimeSeconds": 60,
+      "stages": ["seed", "sprout", "growing", "mature"],
+      "stageThresholds": [0, 0.2, 0.55, 1.0],
+      "xpPerHarvest": 8,
+      "soilColor": "#6B4226",
+      "canReharvestTimes": 0,
+      "unlockLevel": 1
+    },
+    {
+      "id": "potato",
+      "name": "Potato",
+      "seedItemId": "potato_seed",
+      "harvestItemId": "potato",
+      "harvestAmountMin": 3,
+      "harvestAmountMax": 5,
+      "growthTimeSeconds": 90,
+      "stages": ["seed", "sprout", "growing", "mature"],
+      "stageThresholds": [0, 0.25, 0.6, 1.0],
+      "xpPerHarvest": 10,
+      "soilColor": "#5a3a1a",
+      "canReharvestTimes": 0,
+      "unlockLevel": 1
+    },
+    {
+      "id": "corn",
+      "name": "Corn",
+      "seedItemId": "corn_seed",
+      "harvestItemId": "corn",
+      "harvestAmountMin": 2,
+      "harvestAmountMax": 3,
+      "growthTimeSeconds": 120,
+      "stages": ["seed", "sprout", "growing", "mature"],
+      "stageThresholds": [0, 0.15, 0.5, 1.0],
+      "xpPerHarvest": 15,
+      "soilColor": "#7a5a2a",
+      "canReharvestTimes": 0,
+      "unlockLevel": 3
+    },
+    {
+      "id": "strawberry",
+      "name": "Strawberry",
+      "seedItemId": "strawberry_seed",
+      "harvestItemId": "strawberry",
+      "harvestAmountMin": 4,
+      "harvestAmountMax": 7,
+      "growthTimeSeconds": 80,
+      "stages": ["seed", "sprout", "flowering", "mature"],
+      "stageThresholds": [0, 0.2, 0.6, 1.0],
+      "xpPerHarvest": 18,
+      "soilColor": "#8a4a2a",
+      "canReharvestTimes": 2,
+      "unlockLevel": 5
+    }
+  ]
+}
